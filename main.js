@@ -99,6 +99,22 @@ ram(g,p){g.traverse(o=>{if(o.userData.rgb&&!/RGB/.test(p.n)){o.userData.rgb=0;o.
 cpu(g,p){const m=g.children[0],ac=p.b=='AMD'?0xf08a24:0x2d8cf0;if(p.b=='Intel')m.scale.set(1.18,1,1);const[x,y]=W(-.08,.17);g.add(bx(3.3,.3,.05,bas(ac),x,y+1.4,-8.05))},
 psu(g,p){const c=BR[p.b]||BR.Corsair;recol(g,{[0x1a1d22]:c[0],[0x2a303a]:c[1]})},
 case:(g,p)=>{const c=BR[p.b]||BR.Corsair;recol(g,{[0x20252d]:c[0],[0x2a303a]:p.n=='North'?0x7a4e2d:c[1],[0x8a93a2]:c[2]});if(/O11|Y60/.test(p.n))g.children.filter(o=>o.userData.b&&o.position.x==22).forEach(o=>g.remove(o))}};
+const EXTRA3={
+gpu(g,p){const L=p.l/10,th=p.l>290?6.2:p.l>260?5:4,m=MB(),y=m.y-.05*m.h-th/2+.2,x0=-21+L/2,z=m.z+12.7,ac=bas((BR[p.b]||BR.MSI)[2]),mt=mat(0x9aa3b2,{metalness:.9,roughness:.3}),k=hsh(p.n)%4;
+if(k==0)for(let i=0;i<5;i++){const b=bx(.45,th*.55,.1,ac,x0-L*.32+i*L*.15,y,z);b.rotation.z=.6;g.add(b)}
+else if(k==1)for(let i=0;i<4;i++)g.add(bx(L*.3,.12,.1,ac,x0+L*.3,y-th*.3+i*th*.2,z));
+else if(k==2){g.add(bx(L*.2,th*.9,.3,mt,x0-L*.38,y,z));for(let i=0;i<3;i++)g.add(cy(.18,.15,mt,x0-L*.38,y-th*.3+i*th*.3,z+.2,Math.PI/2))}
+else for(let i=0;i<10;i++)for(let j=0;j<3;j++)g.add(cy(.12,.1,ac,x0+L*.18+i*.5,y-th*.25+j*th*.25,z,Math.PI/2))},
+ram(g,p){const m=MB(),y=W(0,.17)[1],ix=p.k==1?[1]:p.k==2?[1,3]:[0,1,2,3],k=hsh(p.n)%3,ac=bas((BR[p.b]||BR.Corsair)[2]);
+ix.forEach(i=>{const x=W(.17+.04*i,0)[0];if(k==0)g.add(bx(.95,13.2,.5,mat(0x1a1d22),x,y,m.z+4.1));else if(k==1)g.add(cy(.22,12.6,mat(0xb8733a,{metalness:.9}),x,y,m.z+3.95));else g.add(bx(.06,12,2.4,ac,x+.4,y,m.z+2))})},
+cooler(g,p){const[x,y]=W(-.08,.17),k=hsh(p.n)%3,c=(BR[p.b]||BR.Corsair)[2];
+if(p.t=='air'){const H=Math.min(p.h/10,18.6),z=-8.2+H+.3;if(k==0){const t=new T.Mesh(new T.TorusGeometry(3.4,.3,8,28),mat(c));t.position.set(x,y,z);g.add(t)}else if(k==1){const h=new T.Mesh(new T.CylinderGeometry(3.8,3.8,.3,6),mat(c));h.rotation.x=Math.PI/2;h.position.set(x,y,z);g.add(h)}else{const s=bx(6,.5,.25,bas(0xffffff),x,y,z);s.userData.rgb=1;g.add(s)}}
+else{const t=new T.Mesh(new T.TorusGeometry(3.6,.25,8,28),mat(c));t.position.set(x,y,-8.2+3.9);g.add(t)}},
+mb(g,p){const m=MB(),[sx,sy]=W(-.08,.17),t=p.p>350?2:p.p>200?1:0,hs=mat(0x333b46,{metalness:.7,roughness:.4});
+if(t>=1)g.add(bx(8,1.2,2.8,hs,sx,sy+6.4,m.z+1.5),bx(1.2,9,2.8,hs,sx-6.4,sy,m.z+1.5),bx(8.4,2.6,.5,hs,...W(-.03,.01),m.z+.95),bx(2.5,6,.8,hs,m.x-m.w/2+3,m.y-.25*m.h,m.z+.6));
+if(t>=2){const s=bx(.3,m.h*.5,.3,bas(0xffffff),m.x+m.w/2-.2,m.y-.1*m.h,m.z+.9);s.userData.rgb=1;g.add(s,bx(7,7,1.2,hs,...W(.12,-.2),m.z+.9))}},
+psu(g,p){const x=-12,y=-18.7,e=p.e||'';if(/Platinum|Titanium/.test(e))g.add(bx(14,.25,.15,bas(/Titanium/.test(e)?0xc0c8d8:0xe0e0e8),x,y-3.2,5.3));else if(/Gold/.test(e))g.add(bx(14,.25,.15,bas(0xd4af37),x,y-3.2,5.3))},
+case(g,p){const k=hsh(p.n)%3,dk=mat(0x0b0d10);if(k==0)for(let i=0;i<20;i++)g.add(bx(.1,38,.3,dk,23.55,0,-8.2+i*.86));else if(k==1)for(let i=0;i<8;i++)g.add(bx(.1,.5,12,dk,23.55,-16+i*1.1,0));else g.add(bx(.15,42,19.5,new T.MeshPhysicalMaterial({color:0x8899aa,transparent:true,opacity:.22,roughness:.05,depthWrite:false}),23.65,0,0))}};
 const gold=()=>mat(0xd4af37,{metalness:.9,roughness:.3}),cu=()=>mat(0xb8733a,{metalness:.9,roughness:.35});
 const EXTRA={
 mb(g,p){const m=MB(),z=m.z,[sx,sy]=W(-.08,.17),hs=mat(0x2b323c),fn=mat(0x5a6270);g.add(bx(2,8,2.2,hs,sx-5,sy,z+1.2),bx(8,2,2.2,hs,sx,sy+5,z+1.2));
@@ -115,7 +131,7 @@ ram(g,p){const m=MB(),[,y]=W(0,.17),ix=p.k==1?[1]:p.k==2?[1,3]:[0,1,2,3];ix.forE
 psu(g){const x=-12,y=-18.7;[1.2,2.2,3.2].forEach(r=>{const t=new T.Mesh(new T.TorusGeometry(r,.05,4,20),mat(0x777777));t.rotation.x=Math.PI/2;t.position.set(x,y+4.5,-2);g.add(t)});for(let i=0;i<6;i++)g.add(bx(1.2,.9,.3,mat(0x050505),x-4+i*1.6,y-1.2,5.3))},
 case(g){const st=bx(40,.35,.35,bas(0xffffff),0,22.4,9.5);st.userData.rgb=1;g.add(st);[[-20,-8],[-20,8],[20,-8],[20,8]].forEach(([x,z])=>g.add(cy(1.2,1,mat(0x111111),x,-23.5,z)));for(let i=0;i<7;i++)g.add(bx(.3,1.8,10,mat(0x252b34),-22.6,-2.5-i*2,-4))}};
 function put(cat){if(G[cat]){scene.remove(G[cat]);G[cat].traverse(o=>{o.geometry&&o.geometry.dispose()})}const p=cat=='case'?S.sel.case:S.sel[cat];if(!p&&cat!='case'){delete G[cat];reindex();return}
-const g=G[cat]=MK[cat](p||{b:'',n:''});if(p&&EXTRA[cat])EXTRA[cat](g,p);if(p&&EXTRA2[cat])EXTRA2[cat](g,p);g.userData.t0=performance.now();if(cat=='case'){glass=g.userData.glass;if(!p)g.userData.t0=-1e9}scene.add(g);reindex()}
+const g=G[cat]=MK[cat](p||{b:'',n:''});if(p&&EXTRA[cat])EXTRA[cat](g,p);if(p&&EXTRA2[cat])EXTRA2[cat](g,p);if(p&&EXTRA3[cat])EXTRA3[cat](g,p);g.userData.t0=performance.now();if(cat=='case'){glass=g.userData.glass;if(!p)g.userData.t0=-1e9}scene.add(g);reindex()}
 function refit(){Object.keys(CATS).forEach(c=>{if(S.sel[c]&&['cpu','ram','gpu','cooler','ssd','psu','mb','paste'].includes(c))put(c)})}
 function reindex(){RGB.length=FAN.length=0;scene.traverse(o=>{if(o.userData.b)FAN.push(o.userData.b);if(o.userData.rgb&&o.material)RGB.push(o.material)})}
 function init3d(){const c=$('#c');try{ren=new T.WebGLRenderer({canvas:c,antialias:true})}catch(e){$('#tip').textContent='This browser cannot run WebGL, so the 3D view is unavailable. The catalog, compatibility checks and simulations still work.';return}
